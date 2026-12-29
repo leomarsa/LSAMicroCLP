@@ -1,0 +1,7 @@
+rede_privada.h
+inicial.h
+build/
+*.bin
+*.elf
+*.map
+

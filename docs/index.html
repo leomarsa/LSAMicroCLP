@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LSA Micro CLP — Automação local</title>
+<meta name="description" content="Explore o painel do LSA Micro CLP para ESP32-C6. Relés, agendas, reservatório e sensores em uma interface local.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#102844;font:16px/1.55 "Segoe UI",Arial,sans-serif;background:#f3f6fa}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}main,header,footer{padding-inline:max(5%,(100% - 1190px)/2)}header,footer,nav,.brand,.controls,.top{display:flex;align-items:center;justify-content:space-between;gap:22px}header,.hero{color:white;background:#091e39}header{height:78px;border-bottom:1px solid #ffffff20;position:relative;z-index:1}.brand{gap:14px;font-weight:650}.brand img{width:94px}.brand span{border-left:1px solid #ffffff50;padding-left:14px}nav{font-size:14px;color:#d7e8ff}a:hover{text-decoration:underline;text-underline-offset:5px}
+.hero{background:radial-gradient(ellipse at 86% 26%,#1a4772,transparent 58%),#091e39;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#9dc5ff35 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent 25%,black);pointer-events:none}
+main{padding-block:76px}.intro,.gallery,.hardware{display:grid;grid-template-columns:4fr 6fr;gap:6%;align-items:center}.intro{padding-block:72px 86px;position:relative}.tag{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;color:#166782}.intro .tag{color:#76e4d5}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.5vw,68px);line-height:1.03;letter-spacing:-.052em;margin:22px 0}h1 span{color:#77e6d5}p{color:#506481;max-width:54ch}.intro p{font-size:18px;color:#ccdaeb}.cta{display:inline-flex;align-items:center;gap:28px;padding:13px 21px;border-radius:9px;background:#78e6d5;color:#092641;font-weight:650;margin-top:32px}.screen{padding:0;border:0;width:100%;border-radius:13px;overflow:hidden;box-shadow:0 20px 55px #03152d30;display:block;background:white}.screen img{display:block;width:100%}.intro .screen{border:6px solid #ffffff28;background:#ffffff18;box-shadow:0 26px 70px #0005}.screen:hover{outline:3px solid #45c2b5}.top{margin:0 0 26px}h2{font-size:clamp(30px,3.1vw,44px);letter-spacing:-.04em;line-height:1.14;margin:10px 0 16px}.gallery{align-items:start;grid-template-columns:34% 61%;gap:5%}.item{display:grid;grid-template-columns:36px auto;width:100%;text-align:left;padding:15px 12px;background:none;border:none;border-bottom:1px solid #d7e0ed;border-radius:6px}.item b{color:#57718d;font:14px monospace;padding-top:6px}.item strong{font-size:18px}.item small{display:block;color:#536887;font-size:14px;margin-top:4px}.item[aria-pressed=true]{background:#103358;color:white}.item[aria-pressed=true] b{color:#78e6d5}.item[aria-pressed=true] small{color:#dae7fa}.item:hover{box-shadow:inset 3px 0 #2abbab}.controls{margin-top:20px;font-size:14px;color:#4d627b}.controls button,dialog button{background:white;border:1px solid #dce5f0;border-radius:8px;padding:6px 14px}.hardware{background:white;align-items:start}.hardware a,footer a{color:#135584;text-decoration:underline;text-underline-offset:3px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 6px;border-bottom:1px solid #e1e8ef}td{color:#445b77}footer{font-size:14px;padding-block:27px;flex-wrap:wrap}dialog{padding:0;border:none;border-radius:12px;max-width:95vw;max-height:95vh}dialog::backdrop{background:#041225db}dialog img{display:block;max-width:94vw;max-height:92vh}dialog button{position:fixed;top:10px;right:12px;font-weight:bold}
+@media(max-width:850px){.intro,.gallery,.hardware{grid-template-columns:1fr;gap:32px}main,.intro{padding-block:42px}.intro p{font-size:16px}header{height:64px}.brand img{width:70px}nav a:not(:last-child){display:none}.item small{display:none}.item[aria-pressed=true] small{display:block}.item{padding:9px}.item strong{font-size:16px}.controls{gap:6px}.controls button{padding:6px 9px}table{font-size:14px}footer{justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<header><a class="brand" href="#"><img src="telas/lsa.png" alt="LSA"><span>Micro CLP</span></a><nav><a href="#telas">Telas</a><a href="#placa">Placa</a><a href="https://github.com/leomarsa/LSAMicroCLP">GitHub ↗</a></nav></header>
+<div class="hero"><main class="intro"><div><div class="tag">ESP32-C6 &nbsp; / &nbsp; PLC-100 V1</div><h1>Automação local<br><span>no navegador.</span></h1><p>Com o LSA Micro CLP, você programa a irrigação, controla a iluminação e acompanha os sensores pelo painel da própria placa.</p><a class="cta" href="#telas">Explorar as telas <span>↓</span></a></div>
+<button class="screen" aria-label="Ampliar visão geral"><img src="telas/home.png" alt="Painel com relógio da placa, saúde do ESP32, tanque e seis saídas"></button></main></div>
+<main id="telas"><div class="top"><div><div class="tag">Aplicações</div><h2>Por dentro do painel</h2><p>Selecione uma função e clique na imagem para ampliar. As capturas registram a bancada de homologação, sem controle remoto por esta página.</p></div></div>
+<div class="gallery"><div id="list"></div><div><button class="screen" aria-label="Ampliar tela selecionada"><img id="pic" src="telas/reles.png" alt="Controle de relés"></button><div class="controls"><button id="prev" aria-label="Tela anterior">←</button><span aria-live="polite" id="caption"></span><button id="next" aria-label="Próxima tela">→</button></div></div></div></main>
+<main id="placa" class="hardware"><div><div class="tag">Hardware</div><h2>CANADUINO<br>ESP32 PLC-100 V1</h2><p>O painel roda no ESP32-C6-DevKitC. A API REST v1 vem desativada e prepara a integração com o futuro LSA CLP Manager Controller.</p><br><a href="https://www.canaduino.ca/product/canaduino-esp32-plc-100-v1-for-espressif-esp32-c6-devkitc/">Ficha do fabricante ↗</a></div>
+<table aria-label="Recursos físicos da placa"><tr><th>Alimentação</th><td>12 a 24 V CC · 0,5 A</td></tr><tr><th>Relés</th><td>6 saídas de contato seco</td></tr><tr><th>Digitais</th><td>4 entradas de 3,3 a 24 V</td></tr><tr><th>Analógicas</th><td>4 entradas e 4 saídas de 0 a 10 V¹</td></tr><tr><th>Expansão</th><td>I²C Qwiic · 3,3 V</td></tr><tr><th>Relógio</th><td>DS3231 com bateria</td></tr><tr><td colspan="2"><small>¹ Com fonte de 12 V, as saídas atingem aproximadamente 9,6 V. O fabricante indica ao menos 12,2 V para alcançar 10 V.</small></td></tr></table></main>
+<footer><span>Desenvolvido por <a href="https://lsabrasil.com.br">lsabrasil.com.br</a></span><a href="https://github.com/leomarsa/LSAMicroCLP/tree/main/integracao">Documentação da API ↗</a></footer>
+<dialog aria-label="Tela ampliada"><button aria-label="Fechar">Fechar ×</button><img alt=""></dialog>
+<script>
+const pages=[
+['reles','Relés físicos','Comande as seis saídas e confira o modo de operação de cada canal. O estado indica o comando, sem confirmar o funcionamento da carga.'],
+['agendas','Irrigação e iluminação','Defina horários e dias da semana. Na bancada, a iluminação está programada das 18h às 23h.'],
+['reservatorio','Nível do reservatório','Acompanhe o volume após instalar e calibrar o sensor. Até lá, o painel indica que a leitura está indisponível.'],
+['sensores','Medições e calibração','Associe leituras do ADC a referências conhecidas de volume, umidade e temperatura ambiente.'],
+['automacoes','Automação por entrada','Vincule uma entrada digital compatível a uma saída para responder a um sinal de campo.'],
+['home','Visão geral','Veja a próxima ação, o relógio, a memória e a temperatura interna do chip junto do estado dos relés.']]
+const q=s=>document.querySelector(s),dlg=q('dialog')
+let current=0
+function show(i){
+current=(i+pages.length)%pages.length
+const [id,title]=pages[current]
+q('#pic').src='telas/'+id+'.png'
+q('#pic').alt=title
+q('#caption').textContent=(current+1)+' / 6 · '+title
+document.querySelectorAll('.item').forEach((el,j)=>el.setAttribute('aria-pressed',j===current))
+}
+pages.forEach(([,title,detail],i)=>{
+const b=document.createElement('button')
+b.className='item'
+b.innerHTML='<b>0'+(i+1)+'</b><span><strong>'+title+'</strong><small>'+detail+'</small></span>'
+b.onclick=()=>show(i)
+q('#list').append(b)
+})
+q('#prev').onclick=()=>show(current-1)
+q('#next').onclick=()=>show(current+1)
+document.querySelectorAll('.screen').forEach(b=>b.onclick=()=>{
+q('dialog img').src=b.firstChild.src
+q('dialog img').alt=b.firstChild.alt
+dlg.showModal()
+})
+dlg.onclick=()=>dlg.close()
+show(0)
+</script></html>

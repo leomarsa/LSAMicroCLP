@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relés físicos | LSA Micro CLP</title><link rel="stylesheet" href="/reles.css"><script defer src="/reles.js"></script><link rel="stylesheet" href="/painel.css"></head>
+<body><header><div class="wrap bar"><img alt="Grupo LSA" src="/web/lsa.png"><strong>Micro CLP</strong><nav><a href="/reles" aria-current="page">Relés físicos</a><a href="/bancada">Entradas</a></nav><form action="/sair" method="post"><span id="role"></span><button>Sair</button></form></div></header>
+<main class="wrap">
+<div id="heading" class="line"><div><small class="eyebrow">PLC-100 V1 &nbsp; / &nbsp; HOMOLOGAÇÃO</small><h1>Controle de relés</h1></div><button id="stop" disabled>Desligar todos</button></div>
+<section class="status"><div class="readings"><b id="net">Conectando…</b><span id="count">— / 6</span><span id="signal"></span><span id="updated"></span></div>
+<div class="rtc"><div><small>RELÓGIO DA PLACA · DS3231</small><strong id="clock">--:--:--</strong><span id="date">Consultando…</span></div><button id="sync" hidden>Sincronizar</button></div></section>
+<div id="notice" role="status">Aguardando a leitura do expansor.</div>
+<section id="panel" hidden></section><section id="grid" aria-label="Seis saídas físicas"></section>
+<div class="info"><b>Ensaio sem cargas</b> · O indicador mostra o pino do expansor. Confira a continuidade nos contatos REL1 a REL6 com multímetro. Confira a duração e o modo de retorno em cada canal. Sair do painel não desliga as saídas. Agendas com retomada, automações por entrada e comandos com restauração funcionam sem Wi-Fi. Desligar todos pausa as agendas, mantém os horários e remove as vinculações de entrada.</div>
+<footer>Desenvolvido por <a href="https://lsabrasil.com.br" target="_blank" rel="noopener noreferrer">lsabrasil.com.br</a></footer></main>
+<dialog id="editor"><form id="plan"><small class="eyebrow" id="channel"></small><h2>Programar relé físico</h2><p>Use o relógio da placa. Se o período já começou, o relé liga ao ativar. O horário fica salvo na placa.</p><div class="line"><label>Início<input type="time" id="start" required></label><label>Fim<input type="time" id="end" required></label></div>
+<fieldset id="days"><legend>Dias de início</legend></fieldset>
+<label class="returnMode"><input type="checkbox" id="resume">Retomar automaticamente após reinício e operar sem Wi-Fi</label><p id="reason"></p><p>Se o fim for anterior ao início, o ciclo termina no dia seguinte.</p>
+<button type="button" id="erase" class="danger" hidden>Excluir agenda pausada</button><p id="error" role="alert"></p><div class="line"><button type="button" id="cancel">Cancelar</button><button class="primary">Ativar na placa</button></div></form></dialog>
+<dialog id="options"><form id="settings"><small class="eyebrow" id="which"></small><h2>Comportamento da saída</h2>
+<label>Após reiniciar<select id="behavior"><option value="off">Iniciar desligado</option><option value="restore">Restaurar último estado manual</option><option value="D1">Seguir entrada D1</option><option value="D2">Seguir entrada D2</option><option value="D4">Seguir entrada D4</option></select></label>
+<p id="help"></p><div id="timing"><label>Limite manual em minutos<input type="number" step="1" min="1" max="15" id="limit" required></label><label id="noLimit" class="returnMode"><input type="checkbox" id="unlimited">Sem limite de tempo</label></div>
+<p id="warn" role="alert"></p><div class="line"><button type="button" id="back">Cancelar</button><button class="primary" id="saveOptions">Salvar configuração</button></div></form></dialog>
+</body></html>

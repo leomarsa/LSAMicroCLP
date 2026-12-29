@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entradas | LSA Micro CLP</title>
+<style>
+body{margin:0;background:#eff3f8;font:15px/1.5 system-ui;color:#10294e}header{background:#0c2953;color:white;border-bottom:4px solid #d32735;padding:18px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}img{width:108px}a{color:inherit;margin-left:auto}main{max-width:920px;margin:auto;padding:16px}section{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(186px,1fr))}article{padding:16px;background:white;border-radius:12px}h1{font-size:24px}h2{font-size:16px;margin:22px 0 10px}b{display:block;font-size:21px}small,footer{color:#506580}#status{background:#dce8fa;padding:12px;border-radius:8px}footer{margin:22px 0}#placa{font-weight:600}#dados[hidden]{display:none}
+main{max-width:1130px;margin:auto;width:93%;padding:30px 0}body{font:14px/1.45 'Segoe UI',sans-serif;background:#f0f4fa}article{border:1px solid #dce4ef;border-radius:15px;padding:20px}h1{margin:0;font-size:30px;letter-spacing:-1px}h2{font-size:19px}#status{background:#112e58;color:#edf4ff;padding:18px;border-radius:12px}p{color:#526986}b{margin:8px 0}footer{text-align:center;font-size:12px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.heading a{background:#143b70;color:white;text-decoration:none;padding:11px;border-radius:8px}section{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:760px){section{grid-template-columns:repeat(2,minmax(0,1fr))}article{padding:14px}h1{font-size:23px}b{font-size:17px}.heading a{font-size:12px}}footer{text-align:center}footer a,footer a:hover{margin:0;padding:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:2px}</style><body><header><img alt="LSA" src="/web/lsa.png">Micro CLP · Bancada<a href="/">Voltar ao painel</a></header>
+<main><div class="heading"><h1>Entradas físicas</h1><a href="/sensores">Sensores →</a></div><p id="status">Consultando placa…</p>
+<div id="dados" hidden>
+<h2>Entradas analógicas</h2><section id="analog"></section>
+<p>Média de 16 leituras no ADC do ESP32, após o divisor da placa. A tensão no borne depende da calibração. Uma leitura de zero não confirma a presença de um sensor.</p>
+<h2>Entradas digitais · estado elétrico</h2><section id="digital"></section>
+<h2>Contador e barramento I²C</h2><section id="bus"></section>
+<p>Uma resposta I²C indica presença no endereço, sem confirmar o funcionamento dos contatos ou a precisão do relógio.</p>
+</div><p id="placa">Somente leitura.</p>
+<footer>Desenvolvido por <a href="https://lsabrasil.com.br" target="_blank" rel="noopener noreferrer">lsabrasil.com.br</a></footer></main><script src="/bancada.js"></script></body></html>
+
+

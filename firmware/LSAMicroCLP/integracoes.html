@@ -1,0 +1,28 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Integrações | LSA Micro CLP</title>
+<link rel="stylesheet" href="/reles.css"><link rel="stylesheet" href="/painel.css"><script defer src="/integracoes.js"></script>
+<style>
+.layout{display:grid;grid-template-columns:1fr 1.18fr;gap:18px;margin-top:20px}.stack{display:grid;gap:16px;align-content:start}h2{font-size:19px;margin-bottom:14px}label{font-weight:500;color:#27426a}input[type=text],textarea{width:100%;margin:5px 0 12px;font:inherit;border:1px solid #cad6e4;border-radius:8px;padding:11px;color:#132d50}small{color:#59708c}.field{display:flex;gap:9px;align-items:center}.field input{flex:none}.keys{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.matrix{display:grid;grid-template-columns:minmax(0,1fr) 74px 74px;align-items:center;gap:8px;border-bottom:1px solid #e4eaf2;padding:12px 0}.matrix :not(:first-child){justify-self:center}.summary{background:#102f58;color:white;padding:20px;border-radius:15px}.summary small{color:#c3daf7}.summary b{font-size:20px}.summary code{display:block;font-size:14px;margin-top:7px;overflow-wrap:anywhere}.summary .line{gap:14px}.summary .line>div{min-width:0}#state{margin:14px 0;font-weight:600;color:#1f4976}#state.bad{color:#a51e37}#once{margin-top:15px}#secret{font-family:monospace;resize:none}article p{margin:9px 0}.barActions{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:14px}.enabled{color:#68ecc2}button{font-size:14px}fieldset{border:0;margin:0;padding:0;min-width:0}article{min-width:0}.readonly{font-size:12px;color:#617997}.matrix .readonly{grid-column:2/4}.summary{margin-top:18px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.matrix{grid-template-columns:minmax(0,1fr) 56px 56px}.summary .line{display:grid}button{font-size:13px}}
+</style></head>
+<body><header><span id="role">admin</span></header><main class="wrap">
+<div class="line"><div><small class="eyebrow">ADMINISTRAÇÃO &nbsp; / &nbsp; API REST V1</small><h1>Integrações</h1><small>Compatível com o projeto do futuro servidor LSA CLP Manager Controller.</small></div><a class="back" href="/">← Visão geral</a></div>
+<section class="summary"><div class="line"><div><small>ACESSO DA CENTRAL</small><br><b id="status">Consultando…</b></div><div><small>ID DA PLACA</small><code id="device">—</code></div><div><small>ENDEREÇO LOCAL</small><code id="address">—</code></div></div></section>
+<div id="state" role="status"></div>
+<form id="form"><fieldset id="edit" disabled><div class="layout"><div class="stack"><article><h2>Identificação</h2>
+<label>Nome da placa<input id="name" type="text" maxlength="48"></label>
+<label>Projeto<input id="project" type="text" maxlength="48"></label>
+<label>Local de instalação<input id="location" type="text" maxlength="64"></label>
+<small id="dns"></small></article>
+<article><h2>Chave da central</h2><p id="keyInfo"></p><p id="last"></p>
+<div class="keys"><button id="rotate" type="button">Gerar chave</button><button id="revoke" type="button" class="danger">Revogar</button></div>
+<div id="once" hidden><label>Guarde a chave agora. Ela só aparece uma vez.<textarea readonly rows="3" id="secret" spellcheck="false"></textarea></label><button id="hide" type="button">Ocultar chave</button></div>
+</article></div>
+<article><div class="line"><h2>Permissões</h2><label class="field"><input type="checkbox" id="enable">Ativar API</label></div>
+<p>A API ativa permite consultar todas as leituras. Libere comandos apenas nos canais necessários.</p>
+<div class="matrix"><b>Saída</b><small>Manual</small><small>Agenda</small></div><div id="matrix"></div>
+<p>O comando remoto para ligar exige modo manual, limite de até 15 minutos e retomada manual desativada. Um horário ativo pode ligar a saída imediatamente.</p>
+<p>Desativar a API impede novos comandos remotos. Os comandos já aplicados e as agendas locais continuam em vigor.</p>
+<div class="barActions"><button type="submit" class="primary">Salvar configuração</button></div>
+</article></div></fieldset></form>
+<div class="info">Use apenas em rede de testes confiável. O HTTP local não cifra o tráfego. A chave deve ficar no servidor. Não publique a porta da placa na internet.</div>
+<footer>Desenvolvido por <a href="https://lsabrasil.com.br" target="_blank" rel="noopener noreferrer">lsabrasil.com.br</a></footer></main></body></html>

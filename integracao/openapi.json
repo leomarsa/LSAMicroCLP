@@ -1,0 +1,1196 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "LSA Micro CLP",
+    "version": "1.0.0",
+    "description": "A assinatura é calculada para cada requisição. Consulte README.md e cliente.mjs antes de integrar. Não coloque o segredo nos cabeçalhos."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "nonce": [],
+      "signature": []
+    }
+  ],
+  "paths": {
+    "/challenge": {
+      "get": {
+        "operationId": "challenge",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Challenge"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/device": {
+      "get": {
+        "operationId": "get_device",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/deviceResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "get_health",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/healthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/inputs": {
+      "get": {
+        "operationId": "get_inputs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/inputsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sensors": {
+      "get": {
+        "operationId": "get_sensors",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sensorsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/relays": {
+      "get": {
+        "operationId": "get_relays",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/relaysResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules": {
+      "get": {
+        "operationId": "get_schedules",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/schedulesResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "get_events",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/eventsResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/status": {
+      "get": {
+        "operationId": "get_status",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/statusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/relays/{q}": {
+      "put": {
+        "operationId": "put_relays",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                2,
+                3,
+                5
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelayChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/statusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules/{q}": {
+      "put": {
+        "operationId": "put_schedules",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                2,
+                3,
+                5
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleChange"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/statusResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Falha. Consulte o guia.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Challenge": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "nonce": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "ttl": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "nonce",
+          "ttl"
+        ],
+        "additionalProperties": false
+      },
+      "Relay": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "on": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "manual",
+              "input",
+              "schedule"
+            ]
+          },
+          "input": {
+            "type": "integer"
+          },
+          "minutes": {
+            "type": "integer"
+          },
+          "restore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "q",
+          "on",
+          "mode",
+          "input",
+          "minutes",
+          "restore"
+        ],
+        "additionalProperties": false
+      },
+      "Schedule": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "saved": {
+            "type": "boolean"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1439
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 127
+          },
+          "resume": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "q",
+          "saved",
+          "enabled"
+        ],
+        "additionalProperties": false
+      },
+      "Sensor": {
+        "type": "object",
+        "properties": {
+          "input": {
+            "type": "integer"
+          },
+          "adcMv": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "liters",
+              "humidityPct",
+              "ambientC"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "invalid",
+              "uncalibrated",
+              "out_of_range"
+            ]
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "input",
+          "adcMv",
+          "unit",
+          "state",
+          "value"
+        ],
+        "additionalProperties": false
+      },
+      "RelayChange": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "on": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "on"
+        ],
+        "additionalProperties": false
+      },
+      "ScheduleChange": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^lsa-[0-9a-f]{12}$"
+              },
+              "boot": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              "rev": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "enabled": {
+                "const": false
+              }
+            },
+            "required": [
+              "id",
+              "boot",
+              "rev",
+              "enabled"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^lsa-[0-9a-f]{12}$"
+              },
+              "boot": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              "rev": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4294967295
+              },
+              "enabled": {
+                "const": true
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1439
+              },
+              "days": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 127
+              },
+              "resume": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "boot",
+              "rev",
+              "enabled",
+              "start",
+              "end",
+              "days",
+              "resume"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "additionalProperties": false
+      },
+      "deviceResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "manualMask": {
+            "type": "integer"
+          },
+          "scheduleMask": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "manualMask",
+          "scheduleMask"
+        ],
+        "additionalProperties": true
+      },
+      "healthResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "expander": {
+            "type": "boolean"
+          },
+          "storage": {
+            "type": "boolean"
+          },
+          "clockReady": {
+            "type": "boolean"
+          },
+          "localEpoch": {
+            "type": "integer"
+          },
+          "wifiDbm": {
+            "type": "integer"
+          },
+          "freeBytes": {
+            "type": "integer"
+          },
+          "heapBytes": {
+            "type": "integer"
+          },
+          "chipC": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "expander",
+          "storage",
+          "clockReady",
+          "wifiDbm",
+          "freeBytes",
+          "heapBytes"
+        ],
+        "additionalProperties": true
+      },
+      "inputsResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "adcMv": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "digital": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "pulses": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "adcMv",
+          "digital",
+          "pulses"
+        ],
+        "additionalProperties": true
+      },
+      "sensorsResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "sensors"
+        ],
+        "additionalProperties": true
+      },
+      "relaysResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "relays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Relay"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "relays"
+        ],
+        "additionalProperties": true
+      },
+      "schedulesResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schedule"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "schedules"
+        ],
+        "additionalProperties": true
+      },
+      "eventsResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "events"
+        ],
+        "additionalProperties": true
+      },
+      "statusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^lsa-[0-9a-f]{12}$"
+          },
+          "boot": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$"
+          },
+          "rev": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4294967295
+          },
+          "name": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer"
+          },
+          "uptime": {
+            "type": "integer"
+          },
+          "expander": {
+            "type": "boolean"
+          },
+          "storage": {
+            "type": "boolean"
+          },
+          "clockReady": {
+            "type": "boolean"
+          },
+          "localEpoch": {
+            "type": "integer"
+          },
+          "wifiDbm": {
+            "type": "integer"
+          },
+          "freeBytes": {
+            "type": "integer"
+          },
+          "heapBytes": {
+            "type": "integer"
+          },
+          "chipC": {
+            "type": "number"
+          },
+          "adcMv": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "digital": {
+            "type": "array",
+            "items": {
+              "type": "boolean"
+            }
+          },
+          "pulses": {
+            "type": "integer"
+          },
+          "sensors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Sensor"
+            }
+          },
+          "relays": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Relay"
+            }
+          },
+          "schedules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Schedule"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "boot",
+          "rev",
+          "name",
+          "project",
+          "location",
+          "host",
+          "version",
+          "uptime",
+          "expander",
+          "storage",
+          "clockReady",
+          "wifiDbm",
+          "freeBytes",
+          "heapBytes",
+          "adcMv",
+          "digital",
+          "pulses",
+          "sensors",
+          "relays",
+          "schedules"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "securitySchemes": {
+      "nonce": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-LSA-Nonce"
+      },
+      "signature": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-LSA-Signature",
+        "description": "HMAC-SHA256 em hexadecimal minúsculo. Não enviar a chave."
+      }
+    }
+  }
+}
