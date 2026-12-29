@@ -6,7 +6,7 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#102844;font:16px/1.55 "Segoe UI",Arial,sans-serif;background:#f3f6fa}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}main,header,footer,.hardware{padding-inline:max(5%,(100% - 1190px)/2)}header,footer,nav,.brand,.controls,.top{display:flex;align-items:center;justify-content:space-between;gap:22px}header,.hero{color:white;background:#091e39}header{height:78px;border-bottom:1px solid #ffffff20;position:relative;z-index:1}.brand{gap:14px;font-weight:650}.brand img{width:94px}.brand span{border-left:1px solid #ffffff50;padding-left:14px}nav{font-size:14px;color:#d7e8ff}a:hover{text-decoration:underline;text-underline-offset:5px}
 .hero{background:radial-gradient(ellipse at 86% 26%,#1a4772,transparent 58%),#091e39;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(#9dc5ff35 1px,transparent 1px) 0 0/22px 22px;mask-image:linear-gradient(90deg,transparent 25%,black);pointer-events:none}
 main,.hardware{padding-block:76px}.intro,.gallery{display:grid;grid-template-columns:4fr 6fr;gap:6%;align-items:center}.intro{padding-block:72px 86px;position:relative}.tag{font:600 12px/1.5 Consolas,monospace;letter-spacing:1.6px;text-transform:uppercase;color:#166782}.intro .tag{color:#76e4d5}h1,h2,h3,p{margin:0}h1{font-size:clamp(42px,4.5vw,68px);line-height:1.03;letter-spacing:-.052em;margin:22px 0}h1 span{color:#77e6d5}p{color:#506481;max-width:54ch}.intro p{font-size:18px;color:#ccdaeb}.cta{display:inline-flex;align-items:center;gap:28px;padding:13px 21px;border-radius:9px;background:#78e6d5;color:#092641;font-weight:650;margin-top:32px}.screen{padding:0;border:0;width:100%;border-radius:13px;overflow:hidden;box-shadow:0 20px 55px #03152d30;display:block;background:white}.screen img{display:block;width:100%}.intro .screen{border:6px solid #ffffff28;background:#ffffff18;box-shadow:0 26px 70px #0005}.screen:hover{outline:3px solid #45c2b5}.top{margin:0 0 26px}h2{font-size:clamp(30px,3.1vw,44px);letter-spacing:-.04em;line-height:1.14;margin:10px 0 16px}.gallery{align-items:start;grid-template-columns:34% 61%;gap:5%}.item{display:grid;grid-template-columns:36px auto;width:100%;text-align:left;padding:15px 12px;background:none;border:none;border-bottom:1px solid #d7e0ed;border-radius:6px}.item b{color:#57718d;font:14px monospace;padding-top:6px}.item strong{font-size:18px}.item small{display:block;color:#536887;font-size:14px;margin-top:4px}.item[aria-pressed=true]{background:#103358;color:white}.item[aria-pressed=true] b{color:#78e6d5}.item[aria-pressed=true] small{color:#dae7fa}.item:hover{box-shadow:inset 3px 0 #2abbab}.controls{margin-top:20px;font-size:14px;color:#4d627b}.controls button,dialog button{background:white;border:1px solid #dce5f0;border-radius:8px;padding:6px 14px}.hardware a,footer a{color:#135584;text-decoration:underline;text-underline-offset:3px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 6px;border-bottom:1px solid #e1e8ef}td{color:#445b77}footer{font-size:14px;padding-block:27px;flex-wrap:wrap}dialog{padding:0;border:none;border-radius:12px;max-width:95vw;max-height:95vh}dialog::backdrop{background:#041225db}dialog img{display:block;max-width:94vw;max-height:92vh}dialog button{position:fixed;top:10px;right:12px;font-weight:bold}
-@media(max-width:850px){.intro,.gallery{grid-template-columns:1fr;gap:32px}main,.intro,.hardware{padding-block:42px}.intro p{font-size:16px}header{height:64px}.brand img{width:70px}nav a:first-child{display:none}nav{gap:12px}header{gap:6px}.item small{display:none}.item[aria-pressed=true] small{display:block}.item{padding:9px}.item strong{font-size:16px}.controls{gap:6px}.controls button{padding:6px 9px}table{font-size:14px}footer{justify-content:center}}
+@media(max-width:850px){.intro,.gallery{grid-template-columns:1fr;gap:32px}main,.intro,.hardware{padding-block:42px}.intro p{font-size:16px}header{height:64px}.brand img{width:70px}nav a[href="#telas"]{display:none}nav{gap:12px}header{gap:6px}.item small{display:none}.item[aria-pressed=true] small{display:block}.item{padding:9px}.item strong{font-size:16px}.controls{gap:6px}.controls button{padding:6px 9px}table{font-size:14px}footer{justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .hardware{background:white;scroll-margin-top:10px}
@@ -33,11 +33,109 @@ figcaption b{color:#102844}
 .resources{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;margin-top:32px;padding-top:22px;border-top:1px solid #e1e8ef}
 .resources a{font-size:14px;font-weight:600;text-decoration:none}.resources a:hover{text-decoration:underline}
 @media(max-width:900px){.boardGrid{grid-template-columns:100%;gap:28px}.spec dl div{font-size:14px;grid-template-columns:41% 59%}.spec dt{padding-right:8px}.resources{align-items:flex-start;flex-direction:column}#views{gap:6px}.hardware h2{font-size:28px}}
-.integration{padding:24px max(5%,(100% - 1190px)/2);background:#102844;color:white}.integration p{max-width:none;color:#d7e8ff;margin-top:5px;font-size:15px}@media(max-width:370px){header .brand span{display:none}}</style>
-<header><a class="brand" href="#"><img src="telas/lsa.png" alt="LSA"><span>Micro CLP</span></a><nav><a href="#telas">Telas</a><a href="#placa">Placa</a><a href="https://github.com/leomarsa/LSAMicroCLP">GitHub ↗</a></nav></header>
-<div class="hero"><main class="intro"><div><div class="tag">ESP32-C6 &nbsp; / &nbsp; PLC-100 V1</div><h1>Automação local<br><span>no navegador.</span></h1><p>Com o LSA Micro CLP, você programa a irrigação, controla a iluminação e acompanha os sensores pelo painel da própria placa.</p><a class="cta" href="#telas">Explorar as telas <span>↓</span></a></div>
+.integration{padding:24px max(5%,(100% - 1190px)/2);background:#102844;color:white}.integration p{max-width:none;color:#d7e8ff;margin-top:5px;font-size:15px}@media(max-width:370px){header .brand span{display:none}}#aplicacoes{padding:68px max(5%,(100% - 1190px)/2);background:white}
+.apps-top,.situacoes,.viewcontrol{display:flex;align-items:center;gap:6px}
+.apps-top{justify-content:space-between;gap:18px;margin-bottom:30px;flex-wrap:wrap}
+.apps-top h2{margin-bottom:0}
+.situacoes{background:#ecf1f6;border-radius:12px;padding:5px}
+.situacoes button,.viewcontrol button{font-weight:600;font-size:15px;background:none;border:0;padding:10px 19px;border-radius:8px}
+.situacoes [aria-pressed=true]{background:#103358;color:white;box-shadow:0 3px 6px #10284422}
+.apps-grid{display:grid;grid-template-columns:57% 1fr;align-items:center;gap:4%}
+#maquete{aspect-ratio:1.27;background:radial-gradient(ellipse at 50% 64%,#c4e0df,#edf6fc 78%);position:relative;border-radius:20px;overflow:hidden;isolation:isolate}
+#maquete canvas,#maquete img{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+#maquete canvas{cursor:grab;touch-action:pan-y;outline-offset:-4px}
+#maquete canvas:active{cursor:grabbing}
+#maquete .tag,#maquete small{position:absolute;left:20px;top:21px;pointer-events:none;font-size:11px}
+#maquete small{top:auto;bottom:15px;color:#435c71;font-size:13px}
+#maquete:not(.ready) :is(.pin,canvas,small,.viewcontrol){visibility:hidden}
+#maquete.ready img{display:none}
+.viewcontrol{position:absolute;right:14px;top:14px}
+.viewcontrol button{padding:5px 10px;background:#ffffffda;font-size:13px;min-height:34px}
+.viewcontrol .reset{font-size:20px;line-height:1}
+.pin,#usesList span{display:grid;place-items:center;border-radius:50%;background:#103358;color:white;border:2px solid white;width:32px;height:32px;font-weight:bold;font-size:14px}
+.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 3px 10px #10284455}
+.pin[aria-pressed=true],#usesList [aria-pressed=true] span{background:#007570;color:white}
+.pin[aria-pressed=true]{box-shadow:0 0 0 6px #5cf3db70,0 3px 10px #10284455;z-index:1}
+.uses h3{font-size:26px;line-height:1.2;letter-spacing:-.7px;margin:0 0 14px 12px}
+#usesList button{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;border:0;background:white;border-radius:12px;padding:14px;text-align:left;width:100%}
+#usesList button[aria-pressed=true]{background:#edf7f7}
+#usesList strong{align-self:center;font-size:17px}
+#usesList small{grid-column:2;font-size:15px;line-height:1.48;color:#465d78}
+#usesList button:hover,.viewcontrol button:hover{background:#e0f3f2}
+.appnote{margin-top:24px;max-width:100%;font-size:14px;border-top:1px solid #e1e8ef;padding-top:16px}
+@media(max-width:980px){.apps-grid{grid-template-columns:100%;gap:24px}#maquete{width:100%;max-width:690px;justify-self:center}#aplicacoes{padding-block:42px}}
+@media(max-width:650px){header{height:auto;flex-direction:column;align-items:flex-start;gap:14px;padding-block:14px}header nav{width:100%;gap:5px;font-size:13px}header nav a[href="#telas"],header nav a[href="#placa"],header .brand span{display:block}.situacoes{width:100%;gap:2px}.situacoes button{flex:1;padding:9px 3px;font-size:14px}#maquete{aspect-ratio:1.04}#maquete .tag{font-size:9px;top:17px;left:12px}.viewcontrol{top:8px;right:8px}#maquete small{bottom:6px;left:12px;font-size:11px}.apps-top{margin-bottom:18px}#usesList button{padding:10px 8px}#usesList small{font-size:14px}.uses h3{font-size:23px;margin-left:6px}}
+</style>
+<header><a class="brand" href="#"><img src="telas/lsa.png" alt="LSA"><span>Micro CLP</span></a><nav><a href="#aplicacoes">Aplicações</a><a href="#telas">Telas</a><a href="#placa">Placa</a><a href="https://github.com/leomarsa/LSAMicroCLP">GitHub ↗</a></nav></header>
+<div class="hero"><main class="intro"><div><div class="tag">ESP32-C6 &nbsp; / &nbsp; PLC-100 V1</div><h1>Automação local<br><span>no navegador.</span></h1><p>Com o LSA Micro CLP, você programa a irrigação, controla a iluminação e acompanha os sensores pelo painel da própria placa.</p><a class="cta" href="#aplicacoes">Ver aplicações <span>↓</span></a></div>
 <button class="screen" aria-label="Ampliar visão geral"><img src="telas/home.png" alt="Painel com relógio da placa, saúde do ESP32, tanque e seis saídas"></button></main></div>
-<main id="telas"><div class="top"><div><div class="tag">Aplicações</div><h2>Por dentro do painel</h2><p>Selecione uma função e clique na imagem para ampliar. As capturas registram a bancada de homologação, sem controle remoto por esta página.</p></div></div>
+<section id="aplicacoes" aria-labelledby="apps-title">
+<div class="apps-top">
+<div><div class="tag">Aplicações</div><h2 id="apps-title">Da casa ao campo</h2></div>
+<div class="situacoes" role="group" aria-label="Ambiente da maquete">
+<button aria-pressed="true">Casa</button><button aria-pressed="false">Agricultura</button><button aria-pressed="false">Pecuária</button>
+</div></div>
+<div class="apps-grid">
+<div id="maquete" data-id="0">
+<img src="aplicacoes/casa.webp" alt="Casa com caixa de água, iluminação e bomba">
+<canvas tabindex="0" aria-label="Maquete 3D. Arraste ou use as setas para girar."></canvas>
+<div class="tag">Ilustração 3D</div>
+<div class="viewcontrol"><button class="reset" title="Restaurar ângulo" aria-label="Restaurar ângulo">↺</button><button class="pausar">Ⅱ Pausar</button></div>
+<button class="pin">1</button><button class="pin">2</button><button class="pin">3</button>
+<small>Arraste para girar</small>
+</div>
+<div class="uses"><h3 id="usesTitle" aria-live="polite"></h3><div id="usesList"></div></div>
+</div>
+<p class="appnote">As cenas ilustram possibilidades de instalação. Não exibem leituras ao vivo nem acionam a placa. Medições exigem sensores compatíveis e calibrados. O estado do relé indica o comando enviado.</p>
+</section>
+<script>
+(()=>{
+ const sets=[
+ ['casa','Água e iluminação','Casa com caixa de água, iluminação e bomba',[
+ ['Caixa de água','Acompanhe o nível em porcentagem e o volume em litros. Calibre a entrada A1 com volumes conhecidos e um transmissor de nível de 0 a 10 V.'],
+ ['Iluminação programada','Programe o relé Q5 por dia da semana para comandar as luzes externas. O relógio DS3231 fornece a hora da agenda.'],
+ ['Bomba de abastecimento','Use Q1 para comandar a bomba por tempo limitado. O motor requer contator e proteções próprios, além de proteção contra falta de água.']]],
+ ['agricultura','Irrigação e clima','Cultivo com aspersores, transmissor de clima e motobomba',[
+ ['Irrigação por horário','Defina os dias e o intervalo de irrigação em Q4. O relé pode comandar uma válvula por meio de um circuito de interface compatível.'],
+ ['Temperatura e umidade do ar','Acompanhe a umidade relativa em A2 e a temperatura ambiente em A3. Use transmissores de 0 a 10 V e calibre cada canal.'],
+ ['Motobomba','Comande a partida pelo relé ligado ao circuito do contator. A instalação deve prever proteção do motor e bloqueio contra funcionamento a seco.']]],
+ ['pecuaria','Água e conforto animal','Curral com bebedouro, ventilação e área de sombra',[
+ ['Abastecimento do bebedouro','Use uma boia com sinal digital compatível em D1. O modo Seguir entrada pode associar Q2 ao pedido de água. Preveja bloqueio independente contra transbordamento.'],
+ ['Ventilação do galpão','Programe Q3 para comandar a ventilação nos horários mais quentes. O acionamento do motor exige contator e proteções dimensionados para a carga.'],
+ ['Condições do curral','Instale transmissores de temperatura e umidade em ponto representativo, protegido do sol direto. Consulte as medições em A3 e A2 para orientar a rotina de manejo.']]]
+ ]
+ const stage=document.querySelector('#maquete'),tabs=[...document.querySelectorAll('.situacoes button')],pins=[...stage.querySelectorAll('.pin')],list=document.querySelector('#usesList')
+ function pick(i){
+  pins.forEach((b,k)=>{for(const el of [b,list.children[k]])el.setAttribute('aria-pressed',k===i)})
+ }
+ function select(i){
+  const [file,title,alt,items]=sets[i]
+  tabs.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
+  stage.dataset.id=i
+  stage.querySelector('img').src='aplicacoes/'+file+'.webp'
+  stage.querySelector('img').alt=alt
+  document.querySelector('#usesTitle').textContent=title
+  list.replaceChildren()
+  items.forEach(([label,detail],k)=>{
+   const b=document.createElement('button')
+   b.innerHTML='<span>'+(k+1)+'</span><strong>'+label+'</strong><small>'+detail+'</small>'
+   pins[k].setAttribute('aria-label',label)
+   pins[k].onclick=b.onclick=()=>pick(k)
+   list.append(b)
+  })
+  pick(0)
+  stage.dispatchEvent(new CustomEvent('cenario',{detail:i}))
+ }
+ tabs.forEach((el,i)=>el.onclick=()=>select(i))
+ select(0)
+ const load=new IntersectionObserver(([entry])=>{
+  if(entry.isIntersecting){load.disconnect();import('./aplicacoes/cenas.js').catch(()=>stage.classList.remove('ready'))}
+ },{rootMargin:'400px'})
+ load.observe(stage)
+})()
+</script>
+
+<main id="telas"><div class="top"><div><div class="tag">Interface</div><h2>Por dentro do painel</h2><p>Selecione uma função e clique na imagem para ampliar. As capturas registram a bancada de homologação, sem controle remoto por esta página.</p></div></div>
 <div class="gallery"><div id="list"></div><div><button class="screen" aria-label="Ampliar tela selecionada"><img id="pic" src="telas/reles.png" alt="Controle de relés"></button><div class="controls"><button id="prev" aria-label="Tela anterior">←</button><span aria-live="polite" id="caption"></span><button id="next" aria-label="Próxima tela">→</button></div></div></div></main>
 <section class="hardware" id="placa" aria-labelledby="boardTitle">
 <div class="tag">Hardware &nbsp; / &nbsp; CANADUINO &nbsp; · &nbsp; SKU 26942</div>
