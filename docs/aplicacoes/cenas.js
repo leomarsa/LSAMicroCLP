@@ -156,8 +156,97 @@ function cow(x,z,s,angle){
  }
  updates.push(t=>head.rotation.z=-.22-.43*Math.sin(t*1.15+x))
 }
+function industry(){
+ const yellow=0xffb015,concrete=0xbac9d2,navy=0x174165,orange=0xe76719
+ box(root,navy,0,-.4,0,10,.56,7)
+ box(root,concrete,0,-.09,0,10.05,.18,7.05)
+ for(const z of [-2.9,2.95])box(root,yellow,0,.01,z,9.45,.02,.115)
+ for(const x of [-4.68,4.68])box(root,yellow,x,.01,0,.11,.02,5.9)
+ // Parede de fundo com janelas altas e tubulação aparente.
+ box(root,0xdae4e8,0,1.83,-3.33,9.8,3.66,.22)
+ box(root,navy,0,.59,-3.18,9.8,1.18,.12)
+ box(root,navy,0,3.67,-3.33,10,.18,.36)
+ for(let i=-2;i<=2;i++){
+  const x=i*1.94
+  box(root,navy,x,2.74,-3.19,1.78,1.22,.1)
+  box(root,0x75c2db,x,2.74,-3.12,1.59,1.04,.06)
+  box(root,white,x,2.74,-3.07,.06,1.05,.06)
+  box(root,white,x,2.74,-3.07,1.6,.06,.06)
+ }
+ for(const x of [-4.86,4.86])box(root,navy,x,1.86,-3.17,.23,3.72,.41)
+ for(const h of [1.5,1.77])rod(root,h===1.5?orange:steel,[-4.75,h,-3],[4.75,h,-3],.13)
+ // Esteira e roletes. As caixas reaparecem dentro das carenagens.
+ const line=group(root,0,0,1.06)
+ box(line,dark,0,1.05,0,8.75,.34,1.45)
+ for(const side of [-1,1]){
+  box(line,steel,0,.98,side*.76,8.85,.34,.13)
+  box(line,yellow,0,1.12,side*.83,8.85,.065,.04)
+  for(const x of [-3.85,-1.3,1.3,3.85]){
+   box(line,navy,x,.47,side*.69,.19,.94,.19)
+   box(line,dark,x,.075,side*.69,.39,.15,.36)
+  }
+  for(let i=-8;i<=8;i++)box(line,white,i*.51,1,side*.837,.06,.06,.035)
+  const hood=group(line,side*3.79,0,0)
+  box(hood,blue,0,1.93,0,1.37,1.4,1.81)
+  box(hood,navy,-side*.69,1.86,0,.03,1.26,1.44)
+  box(hood,navy,0,2.65,0,1.42,.12,1.92)
+  for(let j=0;j<4;j++)box(hood,navy,0,2.02+j*.12,.92,.78,.05,.04)
+  box(hood,yellow,0,1.44,.92,1.35,.12,.035)
+ }
+ const speed=.87,span=7.58,spacing=span/4
+ for(let i=0;i<4;i++){
+  const parcel=group(line,0,1.22,0)
+  box(parcel,0xc88748,0,.43,0,1.04,.86,1.05)
+  box(parcel,0xf4c485,0,.43,0,.21,.88,1.06)
+  box(parcel,white,.28,.48,.536,.34,.24,.02)
+  for(let j=0;j<5;j++)box(parcel,dark,.17+j*.05,.48,.55,.024,.14,.01)
+  updates.push(t=>parcel.position.x=(t*speed+i*spacing+.33)%span-span/2)
+ }
+ const motor=group(line,-2.84,.82,1.19)
+ cyl(motor,blue,0,0,0,.79,.91).rotation.x=Math.PI/2
+ for(let i=0;i<5;i++)cyl(motor,navy,0,0,i*.115-.2,.84,.041).rotation.x=Math.PI/2
+ const rotor=group(motor,0,0,.48)
+ for(let i=0;i<3;i++)box(rotor,white,0,0,0,.6,.07,.04).rotation.z=i*Math.PI/3
+ updates.push(t=>rotor.rotation.z=-speed*t/.39)
+ // Barreira óptica e sinal luminoso sincronizados com a passagem das embalagens.
+ for(const side of [-1,1]){
+  box(line,orange,0,1.84,side*.85,.19,1.65,.18)
+  box(line,navy,0,1.62,side*.84,.31,.37,.33)
+ }
+ box(line,orange,0,2.63,0,.26,.24,1.91)
+ const led=new T.MeshBasicMaterial({color:0x00ffc4})
+ const beam=rod(line,new T.MeshBasicMaterial({color:0xff3737}),[0,1.62,-.8],[0,1.62,.8],.037)
+ cyl(line,dark,0,2.81,0,.26,.13)
+ cyl(line,led,0,3,0,.24,.29)
+ updates.push(t=>{
+  const distance=(t*speed+.33+spacing/2)%spacing-spacing/2
+  beam.visible=Math.abs(distance)>.52
+  led.color.setHex(beam.visible?0x115558:0x00ff91)
+ })
+ // Gabinete, ventilador e transmissor de ambiente.
+ box(root,steel,2.58,1.47,-2.18,2.02,2.94,1.22)
+ box(root,white,2.58,1.49,-1.55,1.89,2.74,.08)
+ cyl(root,navy,2.58,2.06,-1.44,1.25,.17).rotation.x=Math.PI/2
+ const fan=group(root,2.58,2.06,-1.33)
+ for(let i=0;i<3;i++)box(fan,steel,0,0,0,1.05,.15,.06).rotation.z=i*Math.PI/3
+ updates.push(t=>fan.rotation.z=t*3.4)
+ for(let i=0;i<5;i++)box(root,navy,2.58,.5+i*.12,-1.47,1.26,.054,.04)
+ box(root,white,3.88,2.31,-2.03,.55,.86,.55)
+ for(let i=0;i<4;i++)box(root,steel,3.88,2.1+i*.09,-1.74,.36,.04,.03)
+ box(root,0x00ac90,3.88,2.59,-1.74,.32,.11,.03)
+ for(let i=0;i<3;i++){
+  box(root,wood,-3.04,.13+i*.77,-1.83,2.26,.21,1.45)
+  for(const x of [-3.58,-2.5]){
+   box(root,0xcf925c,x,.51+i*.77,-1.83,1.03,.54,1.32)
+   box(root,0xf3ca98,x,.51+i*.77,-1.83,.16,.55,1.33)
+  }
+ }
+ pins=[[-2.6,.14,3.05],[0,3.96,1.05],[3.98,3,-1.86]]
+}
+
 function scene(id){
  root=new T.Group();updates=[]
+ if(id===3){industry();return {root,updates,pins}}
  box(root,0x875737,0,-.407,0,10,.56,7)
  box(root,0xc38a52,0,-.23,0,10.02,.23,7.02)
  box(root,0x8dbc56,0,-.07,0,10.05,.14,7.05)

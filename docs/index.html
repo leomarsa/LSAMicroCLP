@@ -65,15 +65,15 @@ figcaption b{color:#102844}
 .appnote{margin-top:24px;max-width:100%;font-size:14px;border-top:1px solid #e1e8ef;padding-top:16px}
 @media(max-width:980px){.apps-grid{grid-template-columns:100%;gap:24px}#maquete{width:100%;max-width:690px;justify-self:center}#aplicacoes{padding-block:42px}}
 @media(max-width:650px){header{height:auto;flex-direction:column;align-items:flex-start;gap:14px;padding-block:14px}header nav{width:100%;gap:5px;font-size:13px}header nav a[href="#telas"],header nav a[href="#placa"],header .brand span{display:block}.situacoes{width:100%;gap:2px}.situacoes button{flex:1;padding:9px 3px;font-size:14px}#maquete{aspect-ratio:1.04}#maquete .tag{font-size:9px;top:17px;left:12px}.viewcontrol{top:8px;right:8px}#maquete small{bottom:6px;left:12px;font-size:11px}.apps-top{margin-bottom:18px}#usesList button{padding:10px 8px}#usesList small{font-size:14px}.uses h3{font-size:23px;margin-left:6px}}
-</style>
+@media(max-width:520px){.situacoes{display:grid;grid-template-columns:1fr 1fr}.situacoes button{min-height:42px}}</style>
 <header><a class="brand" href="#"><img src="telas/lsa.png" alt="LSA"><span>Micro CLP</span></a><nav><a href="#aplicacoes">Aplicações</a><a href="#telas">Telas</a><a href="#placa">Placa</a><a href="https://github.com/leomarsa/LSAMicroCLP">GitHub ↗</a></nav></header>
 <div class="hero"><main class="intro"><div><div class="tag">ESP32-C6 &nbsp; / &nbsp; PLC-100 V1</div><h1>Automação local<br><span>no navegador.</span></h1><p>Com o LSA Micro CLP, você programa a irrigação, controla a iluminação e acompanha os sensores pelo painel da própria placa.</p><a class="cta" href="#aplicacoes">Ver aplicações <span>↓</span></a></div>
 <button class="screen" aria-label="Ampliar visão geral"><img src="telas/home.png" alt="Painel com relógio da placa, saúde do ESP32, tanque e seis saídas"></button></main></div>
-<section id="aplicacoes" aria-labelledby="apps-title">
+<div id="industria"></div><section id="aplicacoes" aria-labelledby="apps-title">
 <div class="apps-top">
-<div><div class="tag">Aplicações</div><h2 id="apps-title">Da casa ao campo</h2></div>
+<div><div class="tag">Aplicações</div><h2 id="apps-title">Automação na prática</h2></div>
 <div class="situacoes" role="group" aria-label="Ambiente da maquete">
-<button aria-pressed="true">Casa</button><button aria-pressed="false">Agricultura</button><button aria-pressed="false">Pecuária</button>
+<button aria-pressed="true">Casa</button><button aria-pressed="false">Agricultura</button><button aria-pressed="false">Pecuária</button><button aria-pressed="false">Indústria</button>
 </div></div>
 <div class="apps-grid">
 <div id="maquete" data-id="0">
@@ -102,7 +102,11 @@ figcaption b{color:#102844}
  ['pecuaria','Água e conforto animal','Curral com bebedouro, ventilação e área de sombra',[
  ['Abastecimento do bebedouro','Use uma boia com sinal digital compatível em D1. O modo Seguir entrada pode associar Q2 ao pedido de água. Preveja bloqueio independente contra transbordamento.'],
  ['Ventilação do galpão','Programe Q3 para comandar a ventilação nos horários mais quentes. O acionamento do motor exige contator e proteções dimensionados para a carga.'],
- ['Condições do curral','Instale transmissores de temperatura e umidade em ponto representativo, protegido do sol direto. Consulte as medições em A3 e A2 para orientar a rotina de manejo.']]]
+ ['Condições do curral','Instale transmissores de temperatura e umidade em ponto representativo, protegido do sol direto. Consulte as medições em A3 e A2 para orientar a rotina de manejo.']]],
+ ['industria','Linha de embalagem','Esteira industrial com motor, caixas em movimento, barreira óptica e ventilação',[
+ ['Esteira transportadora','O relé pode enviar um pedido de partida ao comando do motor. O painel elétrico deve ter proteções, intertravamentos e parada de emergência independentes do CLP.'],
+ ['Contagem de peças','A cada caixa, um sensor fotoelétrico compatível envia um pulso à entrada D3. O painel acumula os pulsos desde a partida da placa. O firmware ignora bordas com menos de 20 ms de intervalo.'],
+ ['Temperatura do ambiente','Um transmissor de 0 a 10 V ligado à entrada A3 permite acompanhar a temperatura após a calibração. A equipe pode usar a leitura para revisar os horários de ventilação.']]]
  ]
  const stage=document.querySelector('#maquete'),tabs=[...document.querySelectorAll('.situacoes button')],pins=[...stage.querySelectorAll('.pin')],list=document.querySelector('#usesList')
  function pick(i){
@@ -127,9 +131,10 @@ figcaption b{color:#102844}
   stage.dispatchEvent(new CustomEvent('cenario',{detail:i}))
  }
  tabs.forEach((el,i)=>el.onclick=()=>select(i))
- select(0)
+ select(location.hash==="#industria"?3:0)
+ window.addEventListener("hashchange",()=>{if(location.hash==="#industria")select(3)})
  const load=new IntersectionObserver(([entry])=>{
-  if(entry.isIntersecting){load.disconnect();import('./aplicacoes/cenas.js').catch(()=>stage.classList.remove('ready'))}
+  if(entry.isIntersecting){load.disconnect();import('./aplicacoes/cenas.js?v=4').catch(()=>stage.classList.remove('ready'))}
  },{rootMargin:'400px'})
  load.observe(stage)
 })()
